@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Luna — The Transcriber</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- SPACE BACKGROUND -->
+  <canvas id="spaceCanvas"></canvas>
+
+  <!-- NEBULA BLOBS -->
+  <div class="nebula n1"></div>
+  <div class="nebula n2"></div>
+  <div class="nebula n3"></div>
+
+  <!-- PLANET DECO -->
+  <div class="planet p1"></div>
+  <div class="planet p2"></div>
+
+  <div class="app">
+
+    <header>
+      <div class="logo">LUNA</div>
+      <div class="logo-sub">T H E &nbsp; T R A N S C R I B E R</div>
+      <div class="header-line"></div>
+    </header>
+
+    <!-- MIC -->
+    <section class="mic-section">
+      <div class="orbit-wrap" id="orbitWrap">
+        <div class="orbit-ring r1"></div>
+        <div class="orbit-ring r2"></div>
+        <div class="orbit-ring r3"></div>
+        <div class="pulse-ring pr1"></div>
+        <div class="pulse-ring pr2"></div>
+        <div class="pulse-ring pr3"></div>
+        <button class="mic-btn" id="micBtn" aria-label="Tap to speak">
+          <div class="mic-glow"></div>
+          <svg class="mic-svg" viewBox="0 0 24 24" fill="none"
+               xmlns="http://www.w3.org/2000/svg">
+            <rect x="9" y="2" width="6" height="11" rx="3"
+                  stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M5 10a7 7 0 0 0 14 0"
+                  stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="12" y1="19" x2="12" y2="22"
+                  stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round"/>
+            <line x1="8" y1="22" x2="16" y2="22"
+                  stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="wave" id="wave">
+        <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+        <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+        <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+        <div class="bar"></div><div class="bar"></div>
+      </div>
+
+      <div class="status-txt" id="statusTxt">TAP TO SPEAK</div>
+    </section>
+
+    <!-- UNSUPPORTED -->
+    <div class="unsupported" id="unsupported">
+      ⚠ Speech recognition is not supported in this browser.<br/>
+      Please use <strong>Chrome</strong>, <strong>Edge</strong>, or <strong>Safari</strong>.
+    </div>
+
+    <!-- TRANSCRIPT -->
+    <div class="transcript-wrap">
+      <div class="transcript-card">
+        <div class="card-top">
+          <div class="card-tag">
+            <span class="live-dot" id="liveDot"></span>
+            <span id="cardLabel">TRANSCRIPT</span>
+          </div>
+          <div class="word-count" id="wordCount"></div>
+        </div>
+        <div class="transcript-body" id="transcriptBody">
+          <span class="ph" id="ph">Speak and watch your words appear across the cosmos…</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACTIONS -->
+    <div class="actions">
+      <button class="btn btn-copy" id="copyBtn">
+        <svg viewBox="0 0 24 24" fill="none">
+          <rect x="9" y="9" width="13" height="13" rx="2"
+                stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+                stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Copy Text
+      </button>
+      <button class="btn btn-clear" id="clearBtn">
+        <svg viewBox="0 0 24 24" fill="none">
+          <polyline points="3 6 5 6 21 6"
+                    stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"
+                stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M10 11v6M14 11v6"
+                stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round"/>
+          <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"
+                stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Clear
+      </button>
+    </div>
+
+  </div><!-- /app -->
+
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
